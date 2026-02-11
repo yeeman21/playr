@@ -1,0 +1,119 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Playr</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { margin:0; font-family:Arial; background:#0f172a; color:white; }
+    .topbar{ display:flex; align-items:center; padding:15px; background:#020617; }
+    .menu-icon{ font-size:24px; cursor:pointer; margin-right:20px; }
+    .logo{ font-size:20px; font-weight:bold; }
+    .sidebar{ position:fixed; left:-220px; top:0; width:200px; height:100%; background:#1e293b; padding-top:60px; transition:0.3s; }
+    .sidebar a{ display:block; padding:15px; text-decoration:none; color:white; }
+    .sidebar a:hover{ background:#334155; }
+    .content{ padding:20px; }
+    .card{ background:#1e293b; padding:15px; margin-bottom:15px; border-radius:8px; }
+    .video-title{ padding-left:20px; }
+    .video-section{ padding:20px; }
+    video{ width:100%; max-width:400px; border-radius:10px; margin-bottom:15px; }
+    .home { display:flex; flex-direction:column; align-items:center; justify-content:center; height:90vh; }
+    .home button { padding:20px; margin:15px; font-size:24px; border:none; border-radius:12px; cursor:pointer; background:#1e293b; color:white; }
+    .home button:hover { background:#334155; }
+  </style>
+</head>
+<body>
+
+<!-- Top Bar -->
+<div class="topbar">
+  <div class="menu-icon" onclick="toggleMenu()">☰</div>
+  <div class="logo">Playr</div>
+</div>
+
+<!-- Sidebar -->
+<div id="sidebar" class="sidebar">
+  <a href="#" onclick="filterSport('football')">Football</a>
+  <a href="#" onclick="filterSport('tennis')">Tennis</a>
+  <a href="#" onclick="filterSport('basketball')">Basketball</a>
+  <a href="#" onclick="filterSport('american')">American Football</a>
+  <a href="#" onclick="showAll()">Show All</a>
+</div>
+
+<!-- Home Page -->
+<div id="home" class="home">
+  <button onclick="showSection('sports')">Choose Sport</button>
+  <button onclick="showSection('videos')">Watch Videos</button>
+</div>
+
+<!-- Sports Section -->
+<div id="sports" class="content" style="display:none;">
+
+  <div class="card football">
+    <h3>⚽ Champions League Update</h3>
+    <p>Major clash tonight between top teams.</p>
+  </div>
+
+  <div class="card tennis">
+    <h3>🎾 Grand Slam Drama</h3>
+    <p>Upset victory shocks fans.</p>
+  </div>
+
+  <div class="card basketball">
+    <h3>🏀 NBA Highlights</h3>
+    <p>Star player drops 40 points.</p>
+  </div>
+
+  <div class="card american">
+    <h3>🏈 NFL Playoff Race</h3>
+    <p>Wildcard battle heats up.</p>
+  </div>
+
+  <button onclick="backHome()">⬅ Back Home</button>
+
+</div>
+
+<!-- Videos Section -->
+<div id="videos" class="video-section" style="display:none;">
+  <h2 class="video-title">🔥 Short Sports Videos</h2>
+
+  <video controls>
+    <source src="videos/sample.mp4" type="video/mp4">
+  </video>
+
+  <video controls>
+    <source src="videos/sample.mp4" type="video/mp4">
+  </video>
+
+  <button onclick="backHome()">⬅ Back Home</button>
+</div>
+
+<script>
+function toggleMenu(){ 
+  const s=document.getElementById("sidebar"); 
+  s.style.left=(s.style.left==="0px"? "-220px":"0px"); 
+}
+
+function filterSport(sp){ 
+  document.querySelectorAll(".card").forEach(c=>c.style.display=c.classList.contains(sp)?"block":"none"); 
+}
+
+function showAll(){ 
+  document.querySelectorAll(".card").forEach(c=>c.style.display="block"); 
+}
+
+// Home page control
+function showSection(section){
+  document.getElementById('home').style.display='none';
+  if(section==='sports') document.getElementById('sports').style.display='block';
+  if(section==='videos') document.getElementById('videos').style.display='block';
+}
+
+function backHome(){
+  document.getElementById('home').style.display='flex';
+  document.getElementById('sports').style.display='none';
+  document.getElementById('videos').style.display='none';
+}
+</script>
+
+</body>
+</html>
